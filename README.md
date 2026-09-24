@@ -667,6 +667,10 @@ DISCERN Protocol integrates evidence-based practices from:
 
 *Supporting thoughtful relationship reflection through evidence-informed technology*
 
+**Created and maintained by DIATASSO LLC**
+
+DIATASSO is a Tennessee-registered service mark, TM062328. The company mark and brand assets are not licensed under GPL v3.0. See [Branding](BRANDING.md) and [Trademarks](TRADEMARKS.md).
+
 ---
 
 ### **⭐ Star this repository if DISCERN helped you!**
@@ -679,11 +683,5 @@ DISCERN Protocol integrates evidence-based practices from:
 <a href="https://www.buymeacoffee.com/diatasso" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-violet.png" alt="Buy Me A Coffee" style="height: 60px !important;width: 217px !important;" ></a>
 
 **Version**: 5.0.0 | **Last Updated**: January 2025 | **Status**: Complete Dual-Pathway Ecosystem ✨
-
----
-
-**Created and maintained by DIATASSO LLC**
-
-DIATASSO is a Tennessee-registered service mark, TM062328. The company mark and brand assets are not licensed under GPL v3.0. See [Branding](BRANDING.md) and [Trademarks](TRADEMARKS.md).
 
 </div>

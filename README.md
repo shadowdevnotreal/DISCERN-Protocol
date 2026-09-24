@@ -680,4 +680,10 @@ DISCERN Protocol integrates evidence-based practices from:
 
 **Version**: 5.0.0 | **Last Updated**: January 2025 | **Status**: Complete Dual-Pathway Ecosystem ✨
 
+---
+
+**Created and maintained by DIATASSO LLC**
+
+DIATASSO is a Tennessee-registered service mark, TM062328. The company mark and brand assets are not licensed under GPL v3.0. See [Branding](BRANDING.md) and [Trademarks](TRADEMARKS.md).
+
 </div>

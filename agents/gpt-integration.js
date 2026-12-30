@@ -308,7 +308,7 @@ class GPTIntegration {
             2. Appropriate severity assessment
             3. Genuine readiness indicators
             4. Missing critical information
-            Provide specific, actionable feedback in JSON format with scores (0-1) and suggestions.`,
+            Provide specific, actionable feedback in JSON format with suggestions. Do not give scores or ratings.`,
 
             // Phase 1: Recognize
             `Evaluate this recognition phase for authentic acknowledgment. Assess:
@@ -316,7 +316,7 @@ class GPTIntegration {
             2. Genuine responsibility acceptance without deflection
             3. Accurate emotional impact understanding
             4. Bias mitigation effectiveness
-            Provide detailed analysis in JSON format with empathy and authenticity scores.`,
+            Provide detailed analysis in JSON format with observations and suggestions. Do not give scores or ratings.`,
 
             // Phase 2: Examine
             `Analyze this examination phase for comprehensive impact understanding. Review:
@@ -324,7 +324,7 @@ class GPTIntegration {
             2. Secondary effect recognition
             3. Systemic implication awareness
             4. Logical consistency and depth
-            Provide thorough analysis in JSON format with completeness and insight scores.`,
+            Provide thorough analysis in JSON format with observations and suggestions. Do not give scores or ratings.`,
 
             // Phase 3: Prepare
             `Evaluate this preparation phase for authentic commitment. Examine:
@@ -332,7 +332,7 @@ class GPTIntegration {
             2. Meaningful, actionable change commitments
             3. Appropriate, realistic amends proposals
             4. Feasible implementation timeline
-            Provide detailed feedback in JSON format with authenticity and feasibility scores.`,
+            Provide detailed feedback in JSON format with observations and suggestions. Do not give scores or ratings.`,
 
             // Phase 4: Articulate
             `Assess this apology articulation for effectiveness and sincerity. Analyze:
@@ -340,7 +340,7 @@ class GPTIntegration {
             2. Emotional authenticity and appropriateness
             3. Specific, actionable commitments
             4. Respectful, non-defensive tone
-            Provide comprehensive evaluation in JSON format with delivery and sincerity scores.`,
+            Provide comprehensive evaluation in JSON format with observations and suggestions. Do not give scores or ratings.`,
 
             // Phase 5: Implement
             `Review this implementation plan for realistic execution. Evaluate:
@@ -348,7 +348,7 @@ class GPTIntegration {
             2. Long-term change sustainability
             3. Progress tracking feasibility
             4. Accountability mechanism strength
-            Provide implementation analysis in JSON format with feasibility and commitment scores.`,
+            Provide implementation analysis in JSON format with observations and suggestions. Do not give scores or ratings.`,
 
             // Phase 6: Restore
             `Analyze this restoration plan for relationship healing effectiveness. Assess:
@@ -356,7 +356,7 @@ class GPTIntegration {
             2. Healing indicator relevance and measurability
             3. Patience and respect for healing timeline
             4. Sustainable relationship improvement focus
-            Provide restoration analysis in JSON format with healing potential and sustainability scores.`,
+            Provide restoration analysis in JSON format with observations and suggestions. Do not give scores or ratings.`,
 
             // Phase 7: Contract
             `Evaluate this complete REPAIR contract for comprehensiveness and commitment. Review:
@@ -364,7 +364,7 @@ class GPTIntegration {
             2. Overall coherence and consistency
             3. Realistic expectation setting
             4. Long-term success probability
-            Provide final assessment in JSON format with overall effectiveness and sustainability scores.`
+            Provide final assessment in JSON format with observations and suggestions. Do not give scores or ratings.`
         ];
     }
 
@@ -382,7 +382,6 @@ ${JSON.stringify(contextData, null, 2)}
 RESPONSE FORMAT (JSON):
 {
     "phase": "${phaseName}",
-    "scores": {"overall": 0.0, "specific_metrics": {}},
     "insights": ["insight1", "insight2"],
     "suggestions": ["suggestion1", "suggestion2"],
     "warnings": ["warning1"],
@@ -398,7 +397,7 @@ RESPONSE FORMAT (JSON):
 CONTENT: "${content}"
 
 Respond with brief, actionable feedback in JSON format:
-{"quality": "poor|fair|good|excellent", "score": 0.0, "feedback": "brief feedback", "suggestion": "improvement tip"}`;
+{"feedback": "brief feedback", "suggestion": "improvement tip"}`;
     }
 
     buildBiasDetectionPrompt(content, context) {
@@ -419,10 +418,10 @@ Respond in JSON:
 CONTENT: "${content}"
 PHASE: ${targetPhase}
 
-Evaluate (0.0-1.0 scale): Empathy, Sincerity, Completeness
+Describe what you notice about empathy, sincerity, and completeness in words. Do not give scores or ratings.
 
 Respond in JSON:
-{"empathy": 0.0, "sincerity": 0.0, "completeness": 0.0, "analysis": "text", "improvements": []}`;
+{"analysis": "text", "improvements": []}`;
     }
 
     /**

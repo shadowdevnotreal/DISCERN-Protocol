@@ -1124,83 +1124,7 @@
         <div class="header">
             <h1>Progress Tracking & Analytics</h1>
             <p>Monitor your journey through the REPAIR Pathway (DISCERN Protocol)</p>
-        </div>
-
-        <!-- AI Mode Toggle -->
-        <div class="ai-mode-toggle desktop-center">
-            <div class="toggle-switch">
-                <div class="toggle-option active" id="standard-toggle" onclick="toggleAIMode(false)">
-                    <span class="emoji">📈</span>
-                    Standard Progress
-                </div>
-                <div class="toggle-option" id="ai-toggle" onclick="toggleAIMode(true)">
-                    <span class="emoji">🤖</span>
-                    AI Analytics
-                </div>
-            </div>
-            <p style="font-size: 0.9rem; margin: 0;">
-                <span id="mode-description">Track your REPAIR Protocol progress with comprehensive metrics and timeline.</span>
-            </p>
-        </div>
-
-        <!-- AI Dashboard (Hidden by default) -->
-        <div class="ai-dashboard desktop-center" id="ai-dashboard">
-            <div class="dashboard-header">
-                <h2 class="dashboard-title">
-                    <span class="emoji">🤖</span> AI Progress Analytics
-                </h2>
-                <div class="ai-status">
-                    <span class="emoji">✅</span>
-                    <span>Analysis Complete</span>
-                </div>
-            </div>
-
-            <!-- AI Metrics Grid -->
-            <div class="ai-metrics-grid">
-                <div class="ai-metric-card empathy">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-                        <div style="font-size: 1rem; font-weight: 600;">Empathy Score</div>
-                        <div style="font-size: 2rem; font-weight: 700;">78%</div>
-                    </div>
-                    <div style="font-size: 0.8rem; font-weight: 600; padding: 0.25rem 0.5rem; border-radius: 12px; background: #d1fae5; color: #065f46; display: inline-block;">+12% this week</div>
-                    <div style="font-size: 0.9rem; line-height: 1.4; margin-top: 0.5rem;">
-                        Measures perspective-taking and emotional understanding in responses
-                    </div>
-                </div>
-
-                <div class="ai-metric-card sincerity">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-                        <div style="font-size: 1rem; font-weight: 600;">Sincerity Level</div>
-                        <div style="font-size: 2rem; font-weight: 700;">85%</div>
-                    </div>
-                    <div style="font-size: 0.8rem; font-weight: 600; padding: 0.25rem 0.5rem; border-radius: 12px; background: #d1fae5; color: #065f46; display: inline-block;">+8% this week</div>
-                    <div style="font-size: 0.9rem; line-height: 1.4; margin-top: 0.5rem;">
-                        Evaluates authenticity and commitment strength in communications
-                    </div>
-                </div>
-
-                <div class="ai-metric-card completeness">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-                        <div style="font-size: 1rem; font-weight: 600;">Completeness</div>
-                        <div style="font-size: 2rem; font-weight: 700;">92%</div>
-                    </div>
-                    <div style="font-size: 0.8rem; font-weight: 600; padding: 0.25rem 0.5rem; border-radius: 12px; background: #d1fae5; color: #065f46; display: inline-block;">+5% this week</div>
-                    <div style="font-size: 0.9rem; line-height: 1.4; margin-top: 0.5rem;">
-                        Assesses thoroughness and comprehensiveness of the repair process
-                    </div>
-                </div>
-
-                <div class="ai-metric-card risk">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-                        <div style="font-size: 1rem; font-weight: 600;">Risk Level</div>
-                        <div style="font-size: 2rem; font-weight: 700;">Low</div>
-                    </div>
-                    <div style="font-size: 0.8rem; font-weight: 600; padding: 0.25rem 0.5rem; border-radius: 12px; background: #d1fae5; color: #065f46; display: inline-block;">-15% this week</div>
-                    <div style="font-size: 0.9rem; line-height: 1.4; margin-top: 0.5rem;">
-                        Identifies potential issues and defensive patterns in responses
-                    </div>
-                </div>
-            </div>
+            <p class="tracker-scope-note" style="margin:12px auto;max-width:760px;padding:10px 14px;border:1px solid #d1d5db;border-radius:10px;font-size:0.95rem;line-height:1.5;">This tracker shows your own progress over time. It never decides whether to repair or leave a relationship; that comes only from the assessment's yes/no safety gates and stated rules.</p>
         </div>
 
         <div class="progress-container desktop-center">
@@ -1249,28 +1173,7 @@
 
                 <!-- Analysis Metrics -->
                 <div id="docAnalysisResults">
-                    <div class="doc-metrics-grid">
-                        <div class="doc-metric-card sentiment" onclick="showMetricDetails('sentiment')">
-                            <div class="doc-metric-score" id="sentimentScore">--</div>
-                            <div class="doc-metric-label">Sentiment</div>
-                            <div class="doc-metric-category" id="sentimentCategory">--</div>
-                        </div>
-                        <div class="doc-metric-card sincerity" onclick="showMetricDetails('sincerity')">
-                            <div class="doc-metric-score" id="sincerityScore">--</div>
-                            <div class="doc-metric-label">Sincerity</div>
-                            <div class="doc-metric-category" id="sincerityCategory">--</div>
-                        </div>
-                        <div class="doc-metric-card empathy" onclick="showMetricDetails('empathy')">
-                            <div class="doc-metric-score" id="empathyScore">--</div>
-                            <div class="doc-metric-label">Empathy</div>
-                            <div class="doc-metric-category" id="empathyCategory">--</div>
-                        </div>
-                        <div class="doc-metric-card completeness" onclick="showMetricDetails('completeness')">
-                            <div class="doc-metric-score" id="completenessScore">--</div>
-                            <div class="doc-metric-label">Completeness</div>
-                            <div class="doc-metric-category" id="completenessCategory">--</div>
-                        </div>
-                    </div>
+                    
 
                     <!-- Red Flags -->
                     <div class="red-flags-section" id="redFlagsSection" style="display: none;">
@@ -1363,10 +1266,7 @@
                             <div class="metric-value" id="daysActive">12</div>
                             <div class="metric-label">Days Active</div>
                         </div>
-                        <div class="metric-card" onclick="updateMetric('trust')">
-                            <div class="metric-value" id="trustScore">7.2</div>
-                            <div class="metric-label">Consistency Score</div>
-                        </div>
+                        
                     </div>
                     
                     <div class="chart-container">
@@ -1454,18 +1354,6 @@
                             <span class="action-text">Review cognitive enhancement exercises</span>
                         </li>
                     </ul>
-                </div>
-
-                <!-- Performance Chart -->
-                <div class="analysis-card">
-                    <div class="analysis-title">
-                        <span class="emoji">📈</span>
-                        Performance Tracking
-                    </div>
-                    
-                    <div class="chart-container">
-                        <canvas id="performanceChart" role="img" aria-label="Horizontal bar chart comparing current and target scores across seven cognitive support components">Current and target cognitive support component scores.</canvas>
-                    </div>
                 </div>
 
                 <!-- Journal Section -->
@@ -1573,25 +1461,12 @@
         // Display analysis results in UI
         function displayAnalysisResults(analysis) {
             // Display sentiment score
-            const sentimentScore = analysis.scores.sentiment.score;
-            document.getElementById('sentimentScore').textContent = sentimentScore >= 0 ? `+${sentimentScore.toFixed(1)}` : sentimentScore.toFixed(1);
-            document.getElementById('sentimentScore').className = 'doc-metric-score ' + getCategoryClass(analysis.scores.sentiment.category);
-            document.getElementById('sentimentCategory').textContent = analysis.scores.sentiment.category;
 
             // Display sincerity score
-            document.getElementById('sincerityScore').textContent = analysis.scores.sincerity.score + '%';
-            document.getElementById('sincerityScore').className = 'doc-metric-score ' + getCategoryClass(analysis.scores.sincerity.category);
-            document.getElementById('sincerityCategory').textContent = analysis.scores.sincerity.category;
 
             // Display empathy score
-            document.getElementById('empathyScore').textContent = analysis.scores.empathy.score + '%';
-            document.getElementById('empathyScore').className = 'doc-metric-score ' + getCategoryClass(analysis.scores.empathy.category);
-            document.getElementById('empathyCategory').textContent = analysis.scores.empathy.category;
 
             // Display completeness score
-            document.getElementById('completenessScore').textContent = analysis.scores.completeness.score + '%';
-            document.getElementById('completenessScore').className = 'doc-metric-score ' + getCategoryClass(analysis.scores.completeness.category);
-            document.getElementById('completenessCategory').textContent = analysis.scores.completeness.category;
 
             // Display red flags
             if (analysis.redFlags && analysis.redFlags.length > 0) {
@@ -1868,13 +1743,7 @@
             const daysActive = Math.floor((today - contractData.startDate) / (1000 * 60 * 60 * 24));
             document.getElementById('daysActive').textContent = daysActive;
 
-            // Calculate a transparent consistency indicator from visible activity.
-            const progress = parseInt(document.getElementById('overallProgress').textContent);
-            const actionCompletion = (contractData.completedActions / 5) * 100;
-            const timeConsistency = Math.min(daysActive / 30 * 100, 100); // Max out at 30 days
-            
-            const consistencyScore = ((progress * 0.4) + (actionCompletion * 0.3) + (timeConsistency * 0.3)) / 10;
-            document.getElementById('trustScore').textContent = consistencyScore.toFixed(1);
+
         }
 
         // Initialize charts
@@ -1886,7 +1755,6 @@
             const weeks = Math.ceil((new Date() - contractData.startDate) / (7 * 24 * 60 * 60 * 1000));
             const labels = [];
             const progressData = [];
-            const trustData = [];
             
             const displayedWeeks = Math.min(weeks, 4);
             const totalPhases = contractData.phases.length || 1;
@@ -1895,7 +1763,6 @@
             for (let i = 1; i <= displayedWeeks; i++) {
                 labels.push(`Week ${i}`);
                 progressData.push(Math.min((i / displayedWeeks) * 100, overallProgress));
-                trustData.push(Math.min(i * 18, parseFloat(document.getElementById('trustScore').textContent) * 10));
             }
             
             new Chart(progressCtx, {
@@ -1908,15 +1775,6 @@
                         borderColor: '#5b4b8a',
                         backgroundColor: 'rgba(91, 75, 138, 0.12)',
                         pointBackgroundColor: '#5b4b8a',
-                        borderWidth: 3,
-                        tension: 0.4
-                    }, {
-                        label: 'Follow-through',
-                        data: trustData,
-                        borderColor: '#2f6f73',
-                        backgroundColor: 'rgba(47, 111, 115, 0.12)',
-                        pointBackgroundColor: '#2f6f73',
-                        borderDash: [6, 4],
                         borderWidth: 3,
                         tension: 0.4
                     }]
@@ -1955,67 +1813,6 @@
                 }
             });
 
-            // Performance Chart
-            const performanceCtx = document.getElementById('performanceChart').getContext('2d');
-            
-            // Calculate performance based on contract content
-            const performanceScores = calculatePerformanceScores();
-            
-            new Chart(performanceCtx, {
-                type: 'bar',
-                data: {
-                    labels: ['Active Listening', 'Memory Context', 'Structured Thinking', 'Reasoning', 'Bias Mitigation', 'Wisdom', 'Emotional Intelligence'],
-                    datasets: [{
-                        label: 'Current Performance',
-                        data: performanceScores.current,
-                        borderColor: '#2f6f73',
-                        backgroundColor: 'rgba(47, 111, 115, 0.72)',
-                    }, {
-                        label: 'Target Performance',
-                        data: [90, 85, 85, 85, 80, 90, 90],
-                        borderColor: '#a45a52',
-                        backgroundColor: 'rgba(164, 90, 82, 0.24)',
-                        borderDash: [5, 5]
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    indexAxis: 'y',
-                    scales: {
-                        x: {
-                            beginAtZero: true,
-                            max: 100,
-                            ticks: {
-                                stepSize: 20,
-                                callback: function(value) { return value + '%'; }
-                            }
-                        }
-                    },
-                    plugins: {
-                        legend: { position: 'bottom' },
-                        tooltip: {
-                            callbacks: {
-                                label: function(context) {
-                                    return context.dataset.label + ': ' + context.parsed.x + '%';
-                                }
-                            }
-                        }
-                    }
-                }
-            });
-        }
-
-        // Calculate performance scores based on progress
-        function calculatePerformanceScores() {
-            const baseScore = contractData.completedPhases / PHASES.length * 100;
-            const offsets = [8, 2, -4, 0, -7, 5, 3];
-            
-            return {
-                current: [
-                    ...offsets.map(offset => Math.max(0, Math.min(baseScore + offset, 95)))
-                ].map(score => Math.round(score))
-            };
         }
 
         // Toggle action items
@@ -2060,7 +1857,7 @@
             // Simulate metric update with animation
             const element = document.getElementById(type === 'overall' ? 'overallProgress' : 
                             type === 'phases' ? 'phasesCompleted' : 
-                            type === 'days' ? 'daysActive' : 'trustScore');
+                            'daysActive');
             
             element.style.transform = 'scale(1.2)';
             setTimeout(() => {
@@ -2079,9 +1876,6 @@
                 case 'days':
                     message = 'Days Active: Calculated from your contract start date';
                     break;
-                case 'trust':
-                    message = 'Consistency Score: a transparent blend of phase completion, action follow-through, and time active';
-                    break;
             }
             console.log(message);
         }
@@ -2091,19 +1885,19 @@
             const details = {
                 recognize: {
                     title: 'Recognition Phase',
-                    content: 'You acknowledged the harm caused and took full responsibility. Key achievements:\n\n• Identified specific harmful actions\n• Acknowledged emotional impact\n• Completed bias mitigation checklist\n• Achieved 0.9 Active Listening score'
+                    content: 'You acknowledged the harm caused and took full responsibility. Key achievements:\n\n• Identified specific harmful actions\n• Acknowledged emotional impact\n• Completed bias mitigation checklist'
                 },
                 examine: {
                     title: 'Examination Phase',
-                    content: 'Deep analysis of impact and root causes. Key achievements:\n\n• Mapped direct and indirect impacts\n• Identified systemic patterns\n• Achieved 0.9 Chain of Reasoning score\n• Completed objective self-assessment'
+                    content: 'Deep analysis of impact and root causes. Key achievements:\n\n• Mapped direct and indirect impacts\n• Identified systemic patterns\n• Completed objective self-assessment'
                 },
                 prepare: {
                     title: 'Preparation Phase',
-                    content: 'Crafted comprehensive apology and restoration plan. Key achievements:\n\n• Developed acknowledgment statement\n• Created specific amends proposals\n• Set implementation timeline\n• Achieved 0.9 Wisdom-Understanding score'
+                    content: 'Crafted comprehensive apology and restoration plan. Key achievements:\n\n• Developed acknowledgment statement\n• Created specific amends proposals\n• Set implementation timeline\n'
                 },
                 articulate: {
                     title: 'Articulation Phase',
-                    content: 'Successfully delivered apology with emotional awareness. Key achievements:\n\n• Created safe space for dialogue\n• Delivered authentic apology\n• Responded to feedback\n• Achieved 0.9 Emotional Intelligence score'
+                    content: 'Successfully delivered apology with emotional awareness. Key achievements:\n\n• Created safe space for dialogue\n• Delivered authentic apology\n• Responded to feedback'
                 },
                 current: {
                     title: 'Current Phase: Implementation',
@@ -2139,38 +1933,6 @@
             }
         }
 
-        // Toggle AI mode
-        function toggleAIMode(enable) {
-            aiMode = enable;
-
-            // Update toggle UI
-            document.getElementById('standard-toggle').classList.toggle('active', !enable);
-            document.getElementById('ai-toggle').classList.toggle('active', enable);
-
-            // Show/hide AI dashboard
-            const aiDashboard = document.getElementById('ai-dashboard');
-            aiDashboard.classList.toggle('active', enable);
-
-            // Update description
-            const description = document.getElementById('mode-description');
-            if (enable) {
-                description.textContent = 'Advanced AI analytics with real-time insights, predictive timeline, and multi-party coordination.';
-            } else {
-                description.textContent = 'Track your REPAIR Protocol progress with comprehensive metrics and timeline.';
-            }
-        }
-
-        // Initialize on page load
-        document.addEventListener('DOMContentLoaded', function() {
-            
-            // Check URL parameters for mode
-            const urlParams = new URLSearchParams(window.location.search);
-            const mode = urlParams.get('mode');
-            if (mode === 'ai') {
-                toggleAIMode(true);
-            }
-        });
-
         // Download progress report
         function downloadProgress() {
             const date = new Date().toLocaleDateString();
@@ -2187,7 +1949,6 @@ CURRENT PHASE: ${PHASES[Math.min(contractData.completedPhases, PHASES.length - 1
 OVERALL PROGRESS: ${document.getElementById('overallProgress').textContent}
 Phases Completed: ${document.getElementById('phasesCompleted').textContent}
 Days Active: ${document.getElementById('daysActive').textContent}
-Consistency Score: ${document.getElementById('trustScore').textContent}/10
 
 CONTRACT ANALYSIS:
 Start Date: ${contractData.startDate ? contractData.startDate.toLocaleDateString() : 'Not specified'}
@@ -2216,16 +1977,13 @@ NEXT STEPS:
 - Schedule follow-up conversation
 - Maintain cognitive enhancement exercises
 
-COGNITIVE PERFORMANCE (Current vs Target):
-- Active Listening: Current level vs Target 0.9
-- Emotional Intelligence: Current level vs Target 0.9
-- Bias Mitigation: Current level vs Target 0.8
-- Memory Context: Current level vs Target 0.8
-- Chain of Thought: Current level vs Target 0.8
-- Wisdom-Understanding: Current level vs Target 0.9
+CHECK-INS (yes/no):
+- Were the agreed actions completed?
+- Were check-ins held as agreed?
+- Were setbacks raised openly?
 
 RECOMMENDATIONS:
-1. Focus on areas below target performance
+1. Review any check-ins answered No
 2. Maintain consistent practice of learned techniques
 3. Regular check-ins with affected party
 4. Continue journaling for self-reflection

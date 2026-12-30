@@ -612,7 +612,7 @@
         <div class="header header-section responsive-padding">
             <h1>🔧 REPAIR Pathway</h1>
             <p>Agent-Powered Relationship Restoration System | DISCERN Protocol</p>
-            <p><strong>Demonstration notice:</strong> Initial scores are illustrative UI data, not validated clinical measurements or outcome predictions.</p>
+            <p><strong>Demonstration notice:</strong> The figures on this page are illustrative sample data. This page never decides repair or leave.</p>
         </div>
 
         <!-- Navigation -->
@@ -662,15 +662,7 @@
                     <span class="metric-value">Empathy & Understanding</span>
                 </div>
 
-                <div class="metric">
-                    <span class="metric-label">Trust Level:</span>
-                    <span class="metric-value score-medium">Rebuilding (45%)</span>
-                </div>
 
-                <div class="metric">
-                    <span class="metric-label">Risk Level:</span>
-                    <span class="metric-value score-low">Low</span>
-                </div>
 
                 <div class="metric">
                     <span class="metric-label">Est. Completion:</span>
@@ -706,25 +698,9 @@
                     </div>
                 </div>
 
-                <div class="metric">
-                    <span class="metric-label">Specificity Score:</span>
-                    <span class="metric-value score-high">85%</span>
-                </div>
 
-                <div class="metric">
-                    <span class="metric-label">Measurability:</span>
-                    <span class="metric-value score-high">78%</span>
-                </div>
 
-                <div class="metric">
-                    <span class="metric-label">Achievability:</span>
-                    <span class="metric-value score-medium">72%</span>
-                </div>
 
-                <div class="metric">
-                    <span class="metric-label">Success Prediction:</span>
-                    <span class="metric-value score-high">82%</span>
-                </div>
 
                 <div class="metric">
                     <span class="metric-label">Risk Factors:</span>
@@ -746,15 +722,7 @@
                     </div>
                 </div>
 
-                <div class="metric">
-                    <span class="metric-label">Communication Quality:</span>
-                    <span class="metric-value score-high">76%</span>
-                </div>
 
-                <div class="metric">
-                    <span class="metric-label">Escalation Risk:</span>
-                    <span class="metric-value score-low">Low (15%)</span>
-                </div>
 
                 <div class="metric">
                     <span class="metric-label">Common Ground:</span>
@@ -786,30 +754,14 @@
                     </div>
                 </div>
 
-                <div class="metric">
-                    <span class="metric-label">Authenticity Score:</span>
-                    <span class="metric-value score-high">89%</span>
-                </div>
 
-                <div class="metric">
-                    <span class="metric-label">Emotional Depth:</span>
-                    <span class="metric-value score-high">High</span>
-                </div>
 
-                <div class="metric">
-                    <span class="metric-label">Manipulation Risk:</span>
-                    <span class="metric-value score-low">Very Low</span>
-                </div>
 
                 <div class="metric">
                     <span class="metric-label">Trigger Warnings:</span>
                     <span class="metric-value">1 potential</span>
                 </div>
 
-                <div class="metric">
-                    <span class="metric-label">Emotional Regulation:</span>
-                    <span class="metric-value score-medium">Moderate</span>
-                </div>
 
                 <div class="insight-item">
                     <strong>Pattern Detected:</strong> High authenticity with genuine vulnerability. Monitor for emotional overwhelm during difficult topics.
@@ -826,10 +778,6 @@
                     </div>
                 </div>
 
-                <div class="metric">
-                    <span class="metric-label">Progress Velocity:</span>
-                    <span class="metric-value score-high">Good (+12%)</span>
-                </div>
 
                 <div class="metric">
                     <span class="metric-label">Bottlenecks:</span>
@@ -841,15 +789,7 @@
                     <span class="metric-value">On track</span>
                 </div>
 
-                <div class="metric">
-                    <span class="metric-label">Engagement Level:</span>
-                    <span class="metric-value score-high">High (87%)</span>
-                </div>
 
-                <div class="metric">
-                    <span class="metric-label">Optimization Score:</span>
-                    <span class="metric-value score-medium">75%</span>
-                </div>
 
                 <div class="insight-item">
                     <strong>Acceleration Opportunity:</strong> Consider parallel processing of commitment items. Could reduce timeline by 1 week.
@@ -880,7 +820,7 @@
                     <div class="recommendation">
                         <div class="priority-badge priority-low">LOW</div>
                         <strong>Timeline Optimization</strong><br>
-                        Current pace is good. Consider parallel task execution to accelerate by 15%.
+                        Check-ins are on schedule.
                     </div>
                 </div>
 
@@ -1105,21 +1045,30 @@
             const card = document.querySelector(`.agent-card.${agentType}`);
             if (!card) return;
 
-            const metrics = card.querySelectorAll('.metric-value');
+            // Ratings were removed; updates below only touch metrics that still exist, matched by label.
+            const byLabel = (label) => {
+                for (const m of card.querySelectorAll('.metric')) {
+                    const l = m.querySelector('.metric-label');
+                    if (l && l.textContent.trim() === label) return m.querySelector('.metric-value');
+                }
+                return null;
+            };
+            const setMetric = (label, text) => { const el = byLabel(label); if (el) el.textContent = text; };
+            const metrics = [];
             switch(agentType) {
                 case 'contract':
-                    if (metrics[0]) metrics[0].textContent = data.specificity + '%';
-                    if (metrics[1]) metrics[1].textContent = data.measurability + '%';
-                    if (metrics[2]) metrics[2].textContent = data.achievability + '%';
-                    if (metrics[3]) metrics[3].textContent = data.successPrediction + '%';
-                    if (metrics[4]) metrics[4].textContent = data.riskFactors + ' identified';
+                    
+                    
+                    
+                    
+                    setMetric('Risk Factors:', data.riskFactors + ' identified');
                     break;
                 case 'emotional':
-                    if (metrics[0]) metrics[0].textContent = data.authenticity + '%';
-                    if (metrics[1]) metrics[1].textContent = data.depth;
-                    if (metrics[2]) metrics[2].textContent = data.manipulationRisk;
-                    if (metrics[3]) metrics[3].textContent = data.triggers + ' potential';
-                    if (metrics[4]) metrics[4].textContent = data.regulation;
+                    
+                    
+                    
+                    setMetric('Trigger Warnings:', data.triggers + ' potential');
+                    
                     break;
             }
 
@@ -1216,7 +1165,6 @@
 
         function simulateAgentActivity() {
             const activities = [
-                'Progress velocity increased by 3%',
                 'New common ground identified',
                 'Emotional stability confirmed',
                 'Contract verification milestone reached',
@@ -1257,7 +1205,7 @@
                             <ul>
                                 <li>100% attendance at committed sessions</li>
                                 <li>Weekly progress reports completed on time</li>
-                                <li>Trust level improvement measured monthly</li>
+                                <li>Monthly yes/no check-in on whether commitments are being kept</li>
                             </ul>
 
                             <h3>⚠️ Risk Mitigation</h3>
@@ -1267,7 +1215,7 @@
                                 <li>Regular assessment of emotional readiness</li>
                             </ul>
 
-                            <p><em>Contract generated with AI optimization for maximum success probability (82%)</em></p>
+                            <p><em>Sample contract for illustration</em></p>
                         </body>
                     </html>
                 `);

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DISCERN Assessment - 4-Domain Diagnostic Evaluation</title>
+    <title>DISCERN Assessment - Yes/No Safety Gates and Stated Rules</title>
 
     <link rel="stylesheet" href="desktop-enhancements.css">
     <script src="theme-system.js"></script>
@@ -479,7 +479,7 @@
     <div class="container">
         <div class="header">
             <h1 class="header-title">DISCERN Assessment</h1>
-            <p class="header-subtitle">Evidence-based 4-domain evaluation: Safety • Accountability • Pattern • Impact</p>
+            <p class="header-subtitle">Yes/no questions across four areas: Safety • Accountability • Pattern • Impact. No score: the result follows stated rules you can see.</p>
             <div style="margin-top: 20px;">
                 <button onclick="if(confirm('Are you sure you want to cancel the assessment and return to the home page?')) window.location.href='index.html'"
                         style="background: var(--bg-glass); color: var(--text-primary); border: 2px solid var(--border-color);
@@ -507,6 +507,9 @@
                 <ul class="crisis-list">
                     <li>🇺🇸 <strong>National Domestic Violence Hotline:</strong> 1-800-799-7233</li>
                     <li>💬 <strong>Crisis Text Line:</strong> Text HOME to 741741</li>
+                    <li>📱 <strong>National DV Hotline by text:</strong> Text START to 88788</li>
+                    <li>🆘 <strong>988 Suicide &amp; Crisis Lifeline:</strong> Call or text 988</li>
+                    <li>🚨 <strong>Immediate danger:</strong> Call 911</li>
                     <li>🌐 <strong>Online Chat:</strong> <a href="https://www.thehotline.org" target="_blank">thehotline.org</a></li>
                 </ul>
             </div>
@@ -520,377 +523,292 @@
     </div>
 
     <script>
+        // DISCERN Assessment: yes/no gates and stated rules. No score, no bands.
+        // Settled decision (Dec 30, 2026): the 0-100 score, its bands and "lean LIBERATE" are removed.
+        // Rules follow "The DISCERN Protocol" decision matrix and the Boolean design.
+        const YESNO = [{ text: "Yes", value: true }, { text: "No", value: false }];
+
         const questions = [
-            {
-                id: 1,
-                text: "Has your partner ever physically hurt you, threatened you, or made you fear for your safety?",
-                options: [
-                    { text: "Yes, frequently", value: "safety", weight: 10 },
-                    { text: "Yes, occasionally", value: "safety", weight: 8 },
-                    { text: "Once or twice", value: "safety", weight: 5 },
-                    { text: "No, never", value: "repair", weight: 2 }
-                ]
-            },
-            {
-                id: 2,
-                text: "Does your partner respect your boundaries when you set them?",
-                options: [
-                    { text: "Never - they ignore or violate them", value: "safety", weight: 8 },
-                    { text: "Rarely - they often push back", value: "safety", weight: 5 },
-                    { text: "Sometimes - it's inconsistent", value: "safety", weight: 3 },
-                    { text: "Yes - they respect my boundaries", value: "repair", weight: 2 }
-                ]
-            },
-            {
-                id: 3,
-                text: "When there's a problem, does your partner take responsibility for their actions?",
-                options: [
-                    { text: "Never - they always blame me or others", value: "safety", weight: 7 },
-                    { text: "Rarely - they make excuses", value: "safety", weight: 4 },
-                    { text: "Sometimes - but often defensive", value: "repair", weight: 2 },
-                    { text: "Yes - they acknowledge their mistakes", value: "repair", weight: -3 }
-                ]
-            },
-            {
-                id: 4,
-                text: "Do you feel like you can be yourself around your partner?",
-                options: [
-                    { text: "No - I have to hide who I am", value: "safety", weight: 6 },
-                    { text: "Rarely - I watch what I say/do", value: "safety", weight: 4 },
-                    { text: "Sometimes - depends on their mood", value: "safety", weight: 2 },
-                    { text: "Yes - I feel accepted", value: "repair", weight: -2 }
-                ]
-            },
-            {
-                id: 5,
-                text: "Has your partner shown genuine remorse and willingness to change?",
-                options: [
-                    { text: "No - they deny there's a problem", value: "safety", weight: 7 },
-                    { text: "They say they'll change but don't", value: "safety", weight: 5 },
-                    { text: "Some remorse, but inconsistent action", value: "repair", weight: 2 },
-                    { text: "Yes - sincere remorse and real effort", value: "repair", weight: -4 }
-                ]
-            },
-            {
-                id: 6,
-                text: "Do you feel emotionally safe expressing your feelings and needs?",
-                options: [
-                    { text: "No - they dismiss or mock me", value: "safety", weight: 6 },
-                    { text: "Rarely - it often leads to conflict", value: "safety", weight: 4 },
-                    { text: "Sometimes - depends on the topic", value: "repair", weight: 1 },
-                    { text: "Yes - they listen and care", value: "repair", weight: -3 }
-                ]
-            },
-            {
-                id: 7,
-                text: "Does your partner try to control who you see, what you wear, or how you spend money?",
-                options: [
-                    { text: "Yes, extensively", value: "safety", weight: 9 },
-                    { text: "Yes, in some areas", value: "safety", weight: 6 },
-                    { text: "Occasionally tries but backs off", value: "safety", weight: 3 },
-                    { text: "No, I have freedom", value: "repair", weight: -1 }
-                ]
-            },
-            {
-                id: 8,
-                text: "What is your primary goal for this relationship?",
-                options: [
-                    { text: "I want to safely exit this relationship", value: "liberate", weight: 10 },
-                    { text: "I want to repair and rebuild together", value: "repair", weight: -5 },
-                    { text: "I'm unsure - need help deciding", value: "neutral", weight: 0 },
-                    { text: "I want repair but safety is a concern", value: "safety", weight: 5 }
-                ]
-            }
+            // Safety gates. dangerWhen = the answer that means safety is compromised.
+            { id: "s_hurt", section: "Safety", gate: true, dangerWhen: false,
+              text: "Do you feel physically safe in this person's presence?", options: YESNO },
+            { id: "s_harm", section: "Safety", gate: true, dangerWhen: true, degree: true,
+              text: "Has there been any physical violence, threats, or intimidation?", options: YESNO },
+            { id: "s_choke", section: "Safety", gate: true, dangerWhen: true, degree: true,
+              text: "Has this person ever choked or strangled you, or stopped you from breathing?", options: YESNO },
+            { id: "s_sexual", section: "Safety", gate: true, dangerWhen: true, degree: true,
+              text: "Has this person ever forced or pressured you into sexual activity you did not want?", options: YESNO },
+            { id: "s_stalk", section: "Safety", gate: true, dangerWhen: true, degree: true,
+              text: "Has this person ever stalked you, followed you, or tracked where you go, or controlled your money, your phone, or who you see?", options: YESNO },
+            { id: "s_emotional", section: "Safety", cautionWhen: false,
+              text: "Do you feel emotionally safe expressing your thoughts and needs?", options: YESNO },
+            { id: "s_psych", section: "Safety", gate: true, dangerWhen: true,
+              text: "Are you experiencing gaslighting or manipulation?", options: YESNO },
+            { id: "s_bounds", section: "Safety", gate: true, dangerWhen: false,
+              text: "Can you maintain boundaries without fear of retaliation?", options: YESNO },
+
+            // What the person wants. A stated wish to exit is never overridden.
+            { id: "w_exit", section: "What you want",
+              text: "Do you want to safely exit this relationship?", options: YESNO },
+            { id: "w_repair", section: "What you want",
+              text: "Do you want to repair and rebuild this relationship together?", options: YESNO },
+
+            // Accountability
+            { id: "a_ack", section: "Accountability", liberateWhen: false,
+              text: "Does the other person genuinely acknowledge the harmful behavior?", options: YESNO },
+            { id: "a_resp", section: "Accountability", liberateWhen: false,
+              text: "Do they take responsibility without deflecting, minimizing, or blaming?", options: YESNO },
+            { id: "a_change", section: "Accountability", liberateWhen: false,
+              text: "Have they shown a sustained commitment to change, with their actions matching their words?", options: YESNO },
+
+            // Pattern
+            { id: "p_chronic", section: "Pattern", liberateWhen: true,
+              text: "Have criticism, contempt, defensiveness, or stonewalling been chronic, or present for a long time?", options: YESNO },
+            { id: "p_contempt", section: "Pattern", liberateWhen: true,
+              text: "Is contempt (mockery, sarcasm, ridicule, or superiority) the dominant pattern in your interactions?", options: YESNO },
+            { id: "p_cycle", section: "Pattern", liberateWhen: true,
+              text: "Is there a repeating cycle of harm, brief reconciliation, and renewed harm, or have previous repair attempts failed to bring lasting change?", options: YESNO },
+            { id: "p_escal", section: "Pattern", liberateWhen: true,
+              text: "Are the destructive patterns happening more often or getting worse?", options: YESNO },
+
+            // Impact
+            { id: "i_esteem", section: "Impact", liberateWhen: true,
+              text: "Has this relationship seriously harmed your self-esteem, your mental health, or other parts of your life?", options: YESNO },
+            { id: "i_friend", section: "Impact", liberateWhen: false,
+              text: "Would you advise a friend or loved one to stay in this situation?", options: YESNO }
         ];
 
-        let currentQuestion = 0;
-        let scores = {
-            safety: 0,
-            repair: 0,
-            liberate: 0
-        };
+        const RULES = [
+            "Rule 1: If any hard-stop safety answer shows danger (not physically safe; violence, threats, or intimidation; choking; sexual coercion; stalking or control; gaslighting or manipulation; or fear of retaliation), the result is safety planning and LIBERATE. REPAIR is never offered.",
+            "Rule 2: If you say you want to safely exit this relationship, the result is LIBERATE. This is never overridden.",
+            "Rule 3: If there is no hard stop and you have not said you want to exit, but you answered No to \"Do you feel emotionally safe expressing your thoughts and needs?\", both paths are shown with a clear caution. This never leads to a REPAIR-only result.",
+            "Rule 4: If safety is intact, you have not said you want to exit, and you want to repair, REPAIR is available when the other person is accountable and the patterns and impact do not point to LIBERATE.",
+            "Rule 5: If safety is intact but accountability is absent, patterns are chronic, severe, or escalating, earlier repair failed, or the impact is devastating, the result is LIBERATE.",
+            "Rule 6: If your answers point different ways, or you have not said what you want, both paths are shown with the answers behind each, and you choose.",
+            "Degree questions (\"in the past month?\", \"more often?\") describe how current or escalating a safety concern is. They never reopen REPAIR after a hard stop, and they are never added into a score."
+        ];
 
-        // DISCERN 4-Domain Scores
-        let domainScores = {
-            safetyDomain: 0,      // Physical, emotional, sexual safety
-            accountability: 0,     // Responsibility, remorse, change
-            pattern: 0,           // Four Horsemen patterns (criticism, contempt, defensiveness, stonewalling)
-            impact: 0             // Mental health, identity, trauma
-        };
+        let answers = {};   // id -> true/false
+        let history = [];   // ids in the order answered, for Back
+        let position = 0;   // index into current sequence
 
-        function renderQuestion(index) {
-            const container = document.getElementById('questionsContainer');
-            container.innerHTML = '';
+        function sequence() {
+            const seq = [];
+            questions.forEach(q => {
+                seq.push({ kind: "q", q });
+                if (q.degree && answers[q.id] === true) {
+                    seq.push({ kind: "degree", q, id: q.id + "_month",
+                        text: "Has this happened in the past month?" });
+                    seq.push({ kind: "degree", q, id: q.id + "_more",
+                        text: "Is it happening more often?" });
+                }
+            });
+            return seq;
+        }
 
-            const q = questions[index];
-            const card = document.createElement('div');
-            card.className = 'question-card active';
+        function esc(s) {
+            return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+        }
 
-            card.innerHTML = `
-                <div class="question-number">Question ${index + 1} of ${questions.length}</div>
-                <h2 class="question-text">${q.text}</h2>
-                <div class="answer-options">
-                    ${q.options.map((opt, i) => `
-                        <label class="answer-option">
-                            <input type="radio" name="q${q.id}" value="${i}" onchange="selectAnswer(${i})">
-                            <span class="answer-label">${opt.text}</span>
-                        </label>
-                    `).join('')}
-                </div>
-                <div class="navigation">
-                    <button class="btn btn-back" onclick="previousQuestion()" ${index === 0 ? 'disabled' : ''}>
-                        ← Back
-                    </button>
-                    <button class="btn btn-next" id="nextBtn" onclick="nextQuestion()" disabled>
-                        ${index === questions.length - 1 ? 'See Results →' : 'Next →'}
-                    </button>
-                </div>
-            `;
+        function rulesHTML() {
+            return '<details class="stated-rules" style="text-align:left;margin:20px 0;padding:16px;border:1px solid var(--border-color);border-radius:12px;">' +
+                '<summary style="cursor:pointer;font-weight:700;">The rules this assessment uses</summary><ol style="margin:12px 0 0 20px;line-height:1.6;">' +
+                RULES.map(r => "<li>" + esc(r) + "</li>").join("") + "</ol></details>";
+        }
 
+        function renderStep() {
+            const seq = sequence();
+            if (position >= seq.length) { showResults(); return; }
+            const step = seq[position];
+            const id = step.kind === "q" ? step.q.id : step.id;
+            const text = step.kind === "q" ? step.q.text : step.text;
+            const section = step.q.section;
+            const container = document.getElementById("questionsContainer");
+            container.style.display = "";
+            container.innerHTML = "";
+            const card = document.createElement("div");
+            card.className = "question-card active";
+            const intro = position === 0
+                ? '<p style="margin-bottom:20px;color:var(--text-secondary);line-height:1.6;">Every question is answered Yes or No. There is no score. The result comes from the rules below, and your result will show which of your answers led to it. You can stop at any time.</p>' + rulesHTML()
+                : "";
+            const degreeNote = step.kind === "degree"
+                ? '<p style="margin-bottom:12px;color:var(--text-secondary);">About your Yes to: "' + esc(step.q.text) + '"</p>'
+                : "";
+            card.innerHTML = intro +
+                '<div class="question-number">' + esc(section) + ' &middot; Question ' + (position + 1) + ' of ' + seq.length + '</div>' +
+                degreeNote +
+                '<h2 class="question-text">' + esc(text) + '</h2>' +
+                '<div class="answer-options">' +
+                YESNO.map((opt, i) => '<label class="answer-option"><input type="radio" name="' + id + '" value="' + i + '"' +
+                    (answers[id] === opt.value ? " checked" : "") + ' onchange="selectAnswer(' + i + ')"><span class="answer-label">' + opt.text + '</span></label>').join("") +
+                '</div>' +
+                '<div class="navigation">' +
+                '<button class="btn btn-back" onclick="previousQuestion()"' + (position === 0 ? " disabled" : "") + '>&#8592; Back</button>' +
+                '<button class="btn btn-next" id="nextBtn" onclick="nextQuestion()"' + (answers[id] === undefined ? " disabled" : "") + '>' +
+                (position === seq.length - 1 ? "See Results &#8594;" : "Next &#8594;") + '</button>' +
+                '</div>';
             container.appendChild(card);
-            updateProgress();
+            window.selectedAnswer = answers[id] === undefined ? undefined : (answers[id] ? 0 : 1);
+            window.currentStepId = id;
+            updateProgress(seq.length);
         }
 
         function selectAnswer(optionIndex) {
-            document.getElementById('nextBtn').disabled = false;
+            document.getElementById("nextBtn").disabled = false;
             window.selectedAnswer = optionIndex;
         }
 
         function nextQuestion() {
             if (window.selectedAnswer === undefined) return;
-
-            const q = questions[currentQuestion];
-            const selected = q.options[window.selectedAnswer];
-
-            // Record score
-            scores[selected.value] += selected.weight;
-
-            // Map questions to DISCERN domains
-            const questionId = q.id;
-            const weight = selected.weight;
-
-            if (questionId === 1) {
-                // Physical safety → Safety Domain
-                domainScores.safetyDomain += weight;
-            } else if (questionId === 2) {
-                // Boundaries → Safety Domain
-                domainScores.safetyDomain += weight;
-            } else if (questionId === 3) {
-                // Responsibility → Accountability Domain
-                domainScores.accountability += weight;
-            } else if (questionId === 4) {
-                // Emotional safety → Impact Domain
-                domainScores.impact += weight;
-            } else if (questionId === 5) {
-                // Remorse/change → Accountability Domain
-                domainScores.accountability += weight;
-            } else if (questionId === 6) {
-                // Emotional expression → Impact Domain
-                domainScores.impact += weight;
-            } else if (questionId === 7) {
-                // Control → Pattern Domain (Four Horsemen: Contempt/Control)
-                domainScores.pattern += weight;
-            } else if (questionId === 8) {
-                // Goals → Overall preference (doesn't map to a specific domain)
-                // Contributes to overall recommendation
+            const id = window.currentStepId;
+            const value = window.selectedAnswer === 0;
+            // If a safety answer changes from Yes to No, drop its degree answers.
+            if (answers[id] === true && value === false) {
+                delete answers[id + "_month"];
+                delete answers[id + "_more"];
             }
-
+            answers[id] = value;
+            if (history[position] !== id) history = history.slice(0, position).concat([id]);
             window.selectedAnswer = undefined;
-
-            if (currentQuestion < questions.length - 1) {
-                currentQuestion++;
-                renderQuestion(currentQuestion);
-            } else {
-                showResults();
-            }
+            position++;
+            renderStep();
         }
 
         function previousQuestion() {
-            if (currentQuestion > 0) {
-                currentQuestion--;
-                renderQuestion(currentQuestion);
+            if (position > 0) {
+                position--;
+                renderStep();
             }
         }
 
-        function updateProgress() {
-            const progress = ((currentQuestion + 1) / questions.length) * 100;
-            document.getElementById('progressFill').style.width = progress + '%';
+        function updateProgress(len) {
+            document.getElementById("progressFill").style.width = ((position) / len) * 100 + "%";
         }
 
-        function generateDomainBreakdown() {
-            // Normalize domain scores to 0-100 scale
-            const domains = [
-                {
-                    name: '🛡️ Safety Assessment',
-                    description: 'Physical, emotional, and sexual safety',
-                    score: Math.max(0, Math.min(100, domainScores.safetyDomain * 5.5)), // Normalize to 0-100
-                    rawScore: domainScores.safetyDomain
-                },
-                {
-                    name: '⚖️ Accountability Assessment',
-                    description: 'Responsibility, remorse, and commitment to change',
-                    score: Math.max(0, Math.min(100, domainScores.accountability * 7)), // Normalize to 0-100
-                    rawScore: domainScores.accountability
-                },
-                {
-                    name: '🔁 Pattern Assessment',
-                    description: 'Four Horsemen: Criticism, Contempt, Defensiveness, Stonewalling',
-                    score: Math.max(0, Math.min(100, domainScores.pattern * 11)), // Normalize to 0-100
-                    rawScore: domainScores.pattern
-                },
-                {
-                    name: '💭 Impact Assessment',
-                    description: 'Mental health, identity, and trauma effects',
-                    score: Math.max(0, Math.min(100, domainScores.impact * 8)), // Normalize to 0-100
-                    rawScore: domainScores.impact
+        function yn(v) { return v === true ? "Yes" : v === false ? "No" : "Not answered"; }
+
+        // Pure decision function: answers in, result and reasons out.
+        function decide(a) {
+            const danger = [];
+            const caution = [];
+            const liberate = [];
+            const repair = [];
+            questions.forEach(q => {
+                const v = a[q.id];
+                if (v === undefined) return;
+                if (q.cautionWhen !== undefined && v === q.cautionWhen) {
+                    caution.push({ id: q.id, text: q.text, answer: yn(v), note: "" });
+                } else if (q.gate && v === q.dangerWhen) {
+                    let note = "";
+                    const m = a[q.id + "_month"], mo = a[q.id + "_more"];
+                    const bits = [];
+                    if (m !== undefined) bits.push("in the past month: " + yn(m));
+                    if (mo !== undefined) bits.push("happening more often: " + yn(mo));
+                    if (bits.length) note = " (" + bits.join("; ") + ")";
+                    danger.push({ id: q.id, text: q.text, answer: yn(v), note });
+                } else if (q.liberateWhen !== undefined && v === q.liberateWhen) {
+                    liberate.push({ id: q.id, section: q.section, text: q.text, answer: yn(v) });
+                } else if (q.liberateWhen !== undefined) {
+                    repair.push({ id: q.id, section: q.section, text: q.text, answer: yn(v) });
                 }
-            ];
+            });
+            const exit = a.w_exit === true;
+            const wantsRepair = a.w_repair === true;
+            let result, rule;
+            if (danger.length) { result = "LIBERATE"; rule = 1; }
+            else if (exit) { result = "LIBERATE"; rule = 2; }
+            else if (caution.length) { result = "BOTH_CAUTION"; rule = 3; }
+            else if (liberate.length && wantsRepair) { result = "BOTH"; rule = 6; }
+            else if (liberate.length) { result = "LIBERATE"; rule = 5; }
+            else if (wantsRepair) { result = "REPAIR"; rule = 4; }
+            else { result = "BOTH"; rule = 6; }
+            return { result, rule, danger, caution, liberate, repair, exit, wantsRepair,
+                     repairBlocked: danger.length > 0 || exit };
+        }
 
-            function getSeverityClass(score) {
-                if (score >= 70) return 'critical';
-                if (score >= 50) return 'high';
-                if (score >= 30) return 'moderate';
-                return 'low';
-            }
-
-            function getSeverityLabel(score) {
-                if (score >= 70) return '🔴 Critical';
-                if (score >= 50) return '🟠 High Risk';
-                if (score >= 30) return '🟡 Moderate';
-                return '🟢 Low';
-            }
-
-            const domainHTML = domains.map(domain => `
-                <div class="domain-item">
-                    <div class="domain-header">
-                        <div class="domain-name">
-                            ${domain.name}
-                        </div>
-                        <div class="domain-score" style="color: ${domain.score >= 70 ? '#dc2626' : domain.score >= 50 ? '#f97316' : domain.score >= 30 ? '#f59e0b' : '#10b981'}">
-                            ${getSeverityLabel(domain.score)}
-                        </div>
-                    </div>
-                    <div class="domain-bar">
-                        <div class="domain-fill ${getSeverityClass(domain.score)}" style="width: ${domain.score}%"></div>
-                    </div>
-                    <p style="font-size: 0.85rem; color: var(--text-tertiary); margin-top: 5px; font-style: italic;">
-                        ${domain.description}
-                    </p>
-                </div>
-            `).join('');
-
-            return `
-                <div class="domain-scores">
-                    <h3 class="domain-scores-title">📊 DISCERN 4-Domain Analysis</h3>
-                    ${domainHTML}
-                    <p style="margin-top: 20px; text-align: center; color: var(--text-tertiary); font-size: 0.9rem;">
-                        <em>Based on Gottman's Four Horsemen research and trauma-informed safety assessment</em>
-                    </p>
-                </div>
-            `;
+        function listHTML(items, title) {
+            if (!items.length) return "";
+            return '<div style="text-align:left;margin:16px 0;"><h3 style="margin-bottom:8px;">' + esc(title) + '</h3><ul style="margin-left:20px;line-height:1.6;">' +
+                items.map(i => "<li>" + esc(i.text) + " <strong>" + esc(i.answer) + "</strong>" + esc(i.note || "") + "</li>").join("") +
+                "</ul></div>";
         }
 
         function showResults() {
-            const container = document.getElementById('questionsContainer');
-            const resultsCard = document.getElementById('resultsCard');
-            const warningBanner = document.getElementById('warningBanner');
+            const container = document.getElementById("questionsContainer");
+            const resultsCard = document.getElementById("resultsCard");
+            const warningBanner = document.getElementById("warningBanner");
+            container.style.display = "none";
+            const d = decide(answers);
+            window.lastDecision = d;
 
-            container.style.display = 'none';
+            let title, icon, description, buttons;
+            const repairBtn = '<button class="results-button repair" onclick="window.location.href=\'repair.html\'">&#128295; REPAIR: Restore Together</button>';
+            const liberateBtn = '<button class="results-button liberate" onclick="window.location.href=\'liberate.html\'">&#128640; LIBERATE: Safety and Healing</button>';
 
-            // Determine recommendation
-            let recommendation, icon, description, buttonHTML;
-
-            // Critical safety threshold
-            if (scores.safety >= 15) {
-                recommendation = 'LIBERATE';
-                icon = '🚨';
-                description = `
-                    <strong>Your safety is at risk.</strong> Based on your responses, we strongly recommend
-                    the LIBERATE Protocol. This framework will help you safely exit this relationship and
-                    begin your healing journey independently. Please prioritize your wellbeing.
-                `;
-                buttonHTML = `
-                    <button class="results-button liberate" onclick="window.location.href='liberate.html'">
-                        🚀 Start LIBERATE Protocol
-                    </button>
-                `;
-                warningBanner.classList.add('show');
+            if (d.rule === 1) {
+                title = "LIBERATE: safety comes first"; icon = "&#128680;";
+                description = "<strong>Your answers show that safety is compromised.</strong> Rule 1 applies: REPAIR is not offered while a safety concern is open. The LIBERATE pathway supports safety planning and healing on your own terms. If you are in immediate danger, get out if you can and call 911. Safety planning is for when there is time. Please consider reaching out to the support services below.";
+                buttons = liberateBtn;
+                warningBanner.classList.add("show");
+            } else if (d.rule === 2) {
+                title = "LIBERATE: your choice to exit"; icon = "&#128330;";
+                description = "<strong>You said you want to safely exit this relationship.</strong> Rule 2 applies: that choice is never overridden. The LIBERATE pathway supports leaving safely and healing.";
+                buttons = liberateBtn;
+            } else if (d.rule === 3) {
+                title = "Both paths, with caution"; icon = "&#9888;&#65039;";
+                description = "<strong>Caution: you answered No to feeling emotionally safe expressing your thoughts and needs.</strong> Rule 3 applies. Both paths are shown. Before considering REPAIR, it may help to talk with a trusted person or a professional about whether it is safe to speak openly in this relationship.";
+                buttons = liberateBtn + repairBtn;
+            } else if (d.rule === 5) {
+                title = "LIBERATE"; icon = "&#128330;";
+                description = "<strong>Your answers point to LIBERATE.</strong> Rule 5 applies. The final choice is still yours.";
+                buttons = liberateBtn;
+            } else if (d.rule === 4) {
+                title = "REPAIR is available"; icon = "&#128295;";
+                description = "<strong>No safety answer showed a concern, and your answers support repair.</strong> Rule 4 applies. The final choice is still yours.";
+                buttons = repairBtn + liberateBtn;
+            } else {
+                title = "Both paths: you choose"; icon = "&#129300;";
+                description = "<strong>Your answers point different ways, or you have not said what you want.</strong> Rule 6 applies. Both paths are shown below with the answers behind each.";
+                buttons = repairBtn + liberateBtn;
             }
-            // High safety concern but some repair potential
-            else if (scores.safety >= 8) {
-                recommendation = 'LIBERATE Recommended';
-                icon = '⚠️';
-                description = `
-                    <strong>Safety concerns detected.</strong> While there may be some potential for repair,
-                    your safety and wellbeing must come first. We recommend the LIBERATE Protocol, which
-                    focuses on protecting yourself and healing independently.
-                `;
-                buttonHTML = `
-                    <button class="results-button liberate" onclick="window.location.href='liberate.html'">
-                        🚀 Recommended: LIBERATE Protocol
-                    </button>
-                    <button class="results-button repair" onclick="window.location.href='repair.html'">
-                        🔧 Alternative: REPAIR Protocol
-                    </button>
-                `;
-                warningBanner.classList.add('show');
-            }
-            // Repairable
-            else if (scores.repair < 0 || scores.liberate < 5) {
-                recommendation = 'REPAIR';
-                icon = '🔧';
-                description = `
-                    <strong>Your relationship may be repairable.</strong> Based on your responses, the REPAIR
-                    Protocol is recommended. This framework will guide you through authentic reconciliation
-                    and relationship restoration with your partner.
-                `;
-                buttonHTML = `
-                    <button class="results-button repair" onclick="window.location.href='repair.html'">
-                        🔧 Start REPAIR Protocol
-                    </button>
-                `;
-            }
-            // Both options viable
-            else {
-                recommendation = 'Both Paths Available';
-                icon = '🤔';
-                description = `
-                    <strong>Both paths are possible.</strong> Your situation shows elements that could support
-                    either approach. Consider your personal goals and what feels right for you.
-                `;
-                buttonHTML = `
-                    <button class="results-button repair" onclick="window.location.href='repair.html'">
-                        🔧 REPAIR: Restore Together
-                    </button>
-                    <button class="results-button liberate" onclick="window.location.href='liberate.html'">
-                        🚀 LIBERATE: Heal Independently
-                    </button>
-                `;
-            }
+            // Safety net: never show a REPAIR button when REPAIR is blocked.
+            if (d.repairBlocked) buttons = buttons.replace(repairBtn, "").replace(/<button class="results-button repair"[^>]*>[^<]*<\/button>/, "");
 
-            resultsCard.innerHTML = `
-                <div class="results-icon">${icon}</div>
-                <h2 class="results-title">Recommendation: ${recommendation}</h2>
-                <p class="results-description">${description}</p>
-                ${generateDomainBreakdown()}
-                ${buttonHTML}
-                <p style="margin-top: 30px; color: var(--text-tertiary); font-size: 0.95rem;">
-                    Not sure? <a href="index.html" style="color: #667eea; text-decoration: underline;">Compare both pathways</a>
-                </p>
-            `;
+            const wants = '<div style="text-align:left;margin:16px 0;"><h3 style="margin-bottom:8px;">What you said you want</h3><ul style="margin-left:20px;line-height:1.6;">' +
+                "<li>Do you want to safely exit this relationship? <strong>" + yn(answers.w_exit) + "</strong></li>" +
+                "<li>Do you want to repair and rebuild this relationship together? <strong>" + yn(answers.w_repair) + "</strong></li></ul></div>";
 
-            resultsCard.classList.add('show');
+            resultsCard.innerHTML =
+                '<div class="results-icon">' + icon + '</div>' +
+                '<h2 class="results-title">Result: ' + title + '</h2>' +
+                '<p class="results-description">' + description + '</p>' +
+                '<div class="reasons" data-rule="' + d.rule + '"' + (d.rule === 1 ? ' data-safety-override="true"' : "") + '>' +
+                '<p style="text-align:left;"><strong>Rule applied:</strong> ' + esc(RULES[d.rule - 1]) + '</p>' +
+                listHTML(d.danger, "Safety answers that show a concern") +
+                listHTML(d.caution, "Answers that call for caution") +
+                wants +
+                listHTML(d.liberate, "Answers that point to LIBERATE") +
+                listHTML(d.repair, "Answers that support REPAIR") +
+                (d.danger.length ? "" : '<p style="text-align:left;">No hard-stop safety answer showed danger.</p>') +
+                '</div>' +
+                rulesHTML() +
+                buttons +
+                '<div style="margin-top:24px;"><button class="btn btn-back" onclick="reviewAnswers()">&#8592; Review or change my answers</button></div>' +
+                '<p style="margin-top: 30px; color: var(--text-tertiary); font-size: 0.95rem;">The final choice is yours. <a href="index.html" style="color: #667eea; text-decoration: underline;">Compare both pathways</a></p>';
+            resultsCard.classList.add("show");
+            document.getElementById("progressFill").style.width = "100%";
         }
 
-        // Initialize
-        document.addEventListener('DOMContentLoaded', () => {
-            renderQuestion(0);
+        function reviewAnswers() {
+            document.getElementById("resultsCard").classList.remove("show");
+            position = Math.max(0, sequence().length - 1);
+            renderStep();
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            renderStep();
         });
-
-        // Chatbot Functions
-        // Initialize chatbot with welcome message
-        // Enter key to send message    </script>
-
+    </script>
 
     <script>initNav({ type: 'discern', activePage: 'assessment' });</script>
     <script src="chat-widget.js"></script>

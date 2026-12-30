@@ -414,7 +414,9 @@
         <div class="header">
             <div class="icon">🕊️</div>
             <h1>LIBERATE Progress Tracker</h1>
-            <p>Track your liberation journey: From recognition to flourishing</p>
+            <p>Track your liberation journey: From Limit to Evolve</p>
+            <p class="tracker-scope-note" style="margin:12px auto;max-width:760px;padding:10px 14px;border:1px solid #d1d5db;border-radius:10px;font-size:0.95rem;line-height:1.5;">This tracker shows your own progress over time. It never decides whether to repair or leave a relationship; that comes only from the assessment's yes/no safety gates and stated rules.</p>
+            <p class="immediate-danger-note" style="margin:12px auto;max-width:760px;padding:10px 14px;border:1px solid #d1d5db;border-radius:10px;font-size:0.95rem;line-height:1.5;"><strong>If you are in immediate danger, get out if you can and call 911.</strong> Safety planning is for when there is time.</p>
         </div>
 
         <!-- Stats Overview -->
@@ -425,7 +427,7 @@
             </div>
             <div class="stat-card">
                 <h3>Current Recovery Stage</h3>
-                <div class="value" style="font-size: 1.5rem;" id="currentPhase">Recognition</div>
+                <div class="value" style="font-size: 1.5rem;" id="currentPhase">Limit</div>
             </div>
             <div class="stat-card">
                 <h3>Milestones Completed</h3>
@@ -450,34 +452,44 @@
             <h2 class="section-title">🗺️ Journey Phases</h2>
             <div class="phase-tracker">
                 <div class="phase" id="phase1" onclick="selectPhase(1)">
-                    <div class="phase-icon">👁️</div>
-                    <div class="phase-name">Recognition</div>
-                    <div class="phase-status">Seeing clearly</div>
+                    <div class="phase-icon">🚧</div>
+                    <div class="phase-name">Limit</div>
+                    <div class="phase-status">Boundaries and less exposure</div>
                 </div>
                 <div class="phase" id="phase2" onclick="selectPhase(2)">
-                    <div class="phase-icon">📋</div>
-                    <div class="phase-name">Planning</div>
-                    <div class="phase-status">Preparing safely</div>
+                    <div class="phase-icon">🔍</div>
+                    <div class="phase-name">Identify</div>
+                    <div class="phase-status">Recognize patterns</div>
                 </div>
                 <div class="phase" id="phase3" onclick="selectPhase(3)">
-                    <div class="phase-icon">🚀</div>
-                    <div class="phase-name">Action</div>
-                    <div class="phase-status">Taking the leap</div>
+                    <div class="phase-icon">🏗️</div>
+                    <div class="phase-name">Build</div>
+                    <div class="phase-status">Support and protection</div>
                 </div>
                 <div class="phase" id="phase4" onclick="selectPhase(4)">
-                    <div class="phase-icon">💚</div>
-                    <div class="phase-name">Healing</div>
-                    <div class="phase-status">Processing & growing</div>
+                    <div class="phase-icon">🎯</div>
+                    <div class="phase-name">Establish</div>
+                    <div class="phase-status">Independence</div>
                 </div>
                 <div class="phase" id="phase5" onclick="selectPhase(5)">
-                    <div class="phase-icon">🦅</div>
-                    <div class="phase-name">Independence</div>
-                    <div class="phase-status">Building your life</div>
+                    <div class="phase-icon">💪</div>
+                    <div class="phase-name">Recover</div>
+                    <div class="phase-status">Process and heal</div>
                 </div>
                 <div class="phase" id="phase6" onclick="selectPhase(6)">
+                    <div class="phase-icon">🚀</div>
+                    <div class="phase-name">Advance</div>
+                    <div class="phase-status">Healthy connections</div>
+                </div>
+                <div class="phase" id="phase7" onclick="selectPhase(7)">
+                    <div class="phase-icon">✨</div>
+                    <div class="phase-name">Transform</div>
+                    <div class="phase-status">Integrate growth</div>
+                </div>
+                <div class="phase" id="phase8" onclick="selectPhase(8)">
                     <div class="phase-icon">🌟</div>
-                    <div class="phase-name">Flourishing</div>
-                    <div class="phase-status">Thriving in freedom</div>
+                    <div class="phase-name">Evolve</div>
+                    <div class="phase-status">Sustain and contribute</div>
                 </div>
             </div>
         </div>
@@ -490,11 +502,18 @@
                 <ul style="margin: 10px 0 10px 20px; line-height: 1.8;">
                     <li><strong>National Domestic Violence Hotline:</strong> 1-800-799-7233</li>
                     <li><strong>Crisis Text Line:</strong> Text HOME to 741741</li>
+                    <li><strong>National DV Hotline by text:</strong> Text START to 88788</li>
+                    <li><strong>988 Suicide &amp; Crisis Lifeline:</strong> Call or text 988</li>
                 </ul>
                 <button class="btn btn-primary" onclick="window.open('https://www.thehotline.org/', '_blank')">
                     Get Help Now
                 </button>
             </div>
+        </div>
+
+        <div class="section" id="legacyPhaseNotice" style="display: none; border-left: 4px solid #f59e0b;">
+            <h2 class="section-title">Your saved progress was kept</h2>
+            <p id="legacyPhaseText" style="line-height: 1.6;"></p>
         </div>
 
         <!-- Milestones -->
@@ -505,12 +524,13 @@
             </ul>
         </div>
 
-        <!-- Healing Progress Chart -->
+        <!-- Yes/No Check-Ins -->
         <div class="section">
-            <h2 class="section-title">📊 Healing Metrics</h2>
-            <div class="chart-container">
-                <canvas id="healingChart" role="img" aria-label="Radar chart of emotional wellbeing, financial security, social support, and physical health">LIBERATE wellbeing and support metrics.</canvas>
-            </div>
+            <h2 class="section-title">✅ Check-Ins</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 12px;">Yes/no check-ins for you to look back on. They never decide repair or leave.</p>
+            <div id="checkinForm" style="display: grid; gap: 10px; margin-bottom: 14px;"></div>
+            <button class="btn btn-primary" onclick="saveCheckin()">💾 Save Check-In</button>
+            <div id="checkinHistory" style="margin-top: 16px;"></div>
         </div>
 
         <!-- Journal -->
@@ -541,42 +561,41 @@
 
     <script>
         // Data structure for milestones
+        // 24 milestones from the earlier tracker, regrouped three per phase across the 8 LIBERATE phases.
+        // IDs are unchanged so saved checkmarks still match.
         const milestones = [
-            // Phase 1: Recognition
-            { id: 1, phase: 1, text: 'Acknowledged the need for change', completed: false },
-            { id: 2, phase: 1, text: 'Identified patterns of harm or dysfunction', completed: false },
-            { id: 3, phase: 1, text: 'Reached out for support or information', completed: false },
-            { id: 4, phase: 1, text: 'Started exploring liberation as an option', completed: false },
-
-            // Phase 2: Planning
-            { id: 5, phase: 2, text: 'Created a safety plan', completed: false },
-            { id: 6, phase: 2, text: 'Identified safe contacts and places', completed: false },
-            { id: 7, phase: 2, text: 'Gathered important documents and resources', completed: false },
-            { id: 8, phase: 2, text: 'Set financial independence goals', completed: false },
-
-            // Phase 3: Action
-            { id: 9, phase: 3, text: 'Took the step to physically separate', completed: false },
-            { id: 10, phase: 3, text: 'Established no-contact or limited contact boundaries', completed: false },
+            // Phase 1: Limit
+            { id: 5, phase: 1, text: 'Created a safety plan', completed: false },
+            { id: 6, phase: 1, text: 'Identified safe contacts and places', completed: false },
+            { id: 10, phase: 1, text: 'Established no-contact or limited contact boundaries', completed: false },
+            // Phase 2: Identify
+            { id: 1, phase: 2, text: 'Acknowledged the need for change', completed: false },
+            { id: 2, phase: 2, text: 'Identified patterns of harm or dysfunction', completed: false },
+            { id: 4, phase: 2, text: 'Started exploring liberation as an option', completed: false },
+            // Phase 3: Build
+            { id: 3, phase: 3, text: 'Reached out for support or information', completed: false },
+            { id: 7, phase: 3, text: 'Gathered important documents and resources', completed: false },
             { id: 11, phase: 3, text: 'Secured safe housing', completed: false },
-            { id: 12, phase: 3, text: 'Notified support network', completed: false },
-
-            // Phase 4: Healing
-            { id: 13, phase: 4, text: 'Started therapy or counseling', completed: false },
-            { id: 14, phase: 4, text: 'Joined a support group', completed: false },
-            { id: 15, phase: 4, text: 'Processed grief and loss', completed: false },
-            { id: 16, phase: 4, text: 'Practiced self-compassion and self-care', completed: false },
-
-            // Phase 5: Independence
-            { id: 17, phase: 5, text: 'Achieved financial independence', completed: false },
-            { id: 18, phase: 5, text: 'Built a new social support network', completed: false },
-            { id: 19, phase: 5, text: 'Rediscovered personal identity and interests', completed: false },
-            { id: 20, phase: 5, text: 'Established healthy daily routines', completed: false },
-
-            // Phase 6: Flourishing
-            { id: 21, phase: 6, text: 'Created a vision for my future', completed: false },
-            { id: 22, phase: 6, text: 'Pursued new goals and dreams', completed: false },
-            { id: 23, phase: 6, text: 'Helped others on their healing journey', completed: false },
-            { id: 24, phase: 6, text: 'Celebrated my growth and resilience', completed: false }
+            // Phase 4: Establish
+            { id: 8, phase: 4, text: 'Set financial independence goals', completed: false },
+            { id: 9, phase: 4, text: 'Took the step to physically separate', completed: false },
+            { id: 12, phase: 4, text: 'Notified support network', completed: false },
+            // Phase 5: Recover
+            { id: 13, phase: 5, text: 'Started therapy or counseling', completed: false },
+            { id: 14, phase: 5, text: 'Joined a support group', completed: false },
+            { id: 15, phase: 5, text: 'Processed grief and loss', completed: false },
+            // Phase 6: Advance
+            { id: 17, phase: 6, text: 'Achieved financial independence', completed: false },
+            { id: 18, phase: 6, text: 'Built a new social support network', completed: false },
+            { id: 19, phase: 6, text: 'Rediscovered personal identity and interests', completed: false },
+            // Phase 7: Transform
+            { id: 20, phase: 7, text: 'Established healthy daily routines', completed: false },
+            { id: 21, phase: 7, text: 'Created a vision for my future', completed: false },
+            { id: 22, phase: 7, text: 'Pursued new goals and dreams', completed: false },
+            // Phase 8: Evolve
+            { id: 23, phase: 8, text: 'Helped others on their healing journey', completed: false },
+            { id: 24, phase: 8, text: 'Celebrated my growth and resilience', completed: false },
+            { id: 16, phase: 8, text: 'Practiced self-compassion and self-care', completed: false },
         ];
 
         const defaultProgressData = {
@@ -584,12 +603,7 @@
             currentPhase: 1,
             completedMilestones: [],
             journalEntries: [],
-            healingMetrics: {
-                emotional: 50,
-                financial: 50,
-                social: 50,
-                physical: 50
-            }
+            checkins: []
         };
 
         function loadStoredJSON(key, fallback) {
@@ -621,17 +635,33 @@
 
         const storedProgress = loadStoredJSON('liberateProgress', {});
         const parsedPhase = Number(storedProgress.currentPhase);
-        const storedMetrics = (storedProgress.healingMetrics
-            && typeof storedProgress.healingMetrics === 'object'
-            && !Array.isArray(storedProgress.healingMetrics))
-            ? storedProgress.healingMetrics
-            : {};
+        // Phase set: saved data from the earlier 6-phase tracker has no phaseSet marker.
+        // Its phase number is kept as legacyPhase and is not shown as an 8-phase stage,
+        // so it is never silently relabeled. The person picks their current phase.
+        const hasStoredProgress = storedProgress && Object.keys(storedProgress).length > 0;
+        const isLegacyPhaseSet = hasStoredProgress && storedProgress.phaseSet !== 8;
+        let legacyPhase = null;
+        let currentPhase;
+        if (isLegacyPhaseSet) {
+            legacyPhase = Number.isInteger(parsedPhase) && parsedPhase >= 1 && parsedPhase <= 6 ? parsedPhase : null;
+            const savedLegacy = Number(storedProgress.legacyPhase);
+            if (legacyPhase === null && Number.isInteger(savedLegacy) && savedLegacy >= 1 && savedLegacy <= 6) legacyPhase = savedLegacy;
+            const savedCurrent = Number(storedProgress.currentPhase);
+            currentPhase = (storedProgress.legacyPhase !== undefined && Number.isInteger(savedCurrent) && savedCurrent >= 1 && savedCurrent <= 8)
+                ? savedCurrent
+                : null;
+        } else {
+            currentPhase = (Number.isInteger(parsedPhase) && parsedPhase >= 1 && parsedPhase <= 8)
+                ? parsedPhase
+                : (hasStoredProgress && storedProgress.currentPhase === null ? null : defaultProgressData.currentPhase);
+            const savedLegacy = Number(storedProgress.legacyPhase);
+            if (Number.isInteger(savedLegacy) && savedLegacy >= 1 && savedLegacy <= 6) legacyPhase = savedLegacy;
+        }
 
         let progressData = {
             startDate: normalizeDate(storedProgress.startDate, defaultProgressData.startDate),
-            currentPhase: (Number.isInteger(parsedPhase) && parsedPhase >= 1 && parsedPhase <= 6)
-                ? parsedPhase
-                : defaultProgressData.currentPhase,
+            phaseSet: 8,
+            currentPhase: currentPhase,
             completedMilestones: Array.isArray(storedProgress.completedMilestones)
                 ? storedProgress.completedMilestones.filter(id => Number.isInteger(id) && id >= 1 && id <= 24)
                 : defaultProgressData.completedMilestones,
@@ -643,13 +673,15 @@
                     && typeof entry.date === 'string'
                 )
                 : defaultProgressData.journalEntries,
-            healingMetrics: {
-                emotional: normalizeMetric(storedMetrics.emotional, defaultProgressData.healingMetrics.emotional),
-                financial: normalizeMetric(storedMetrics.financial, defaultProgressData.healingMetrics.financial),
-                social: normalizeMetric(storedMetrics.social, defaultProgressData.healingMetrics.social),
-                physical: normalizeMetric(storedMetrics.physical, defaultProgressData.healingMetrics.physical)
-            }
+            checkins: Array.isArray(storedProgress.checkins)
+                ? storedProgress.checkins.filter(c => c && typeof c === 'object' && typeof c.date === 'string' && c.answers && typeof c.answers === 'object')
+                : defaultProgressData.checkins
         };
+        if (legacyPhase !== null) progressData.legacyPhase = legacyPhase;
+        // Keep the earlier healing ratings in storage untouched, but never display them.
+        if (storedProgress.healingMetrics && typeof storedProgress.healingMetrics === 'object') {
+            progressData.healingMetrics = storedProgress.healingMetrics;
+        }
 
         // Save progress
         function saveProgress() {
@@ -679,28 +711,28 @@
             // Update stats
             document.getElementById('daysSince').textContent = calculateDaysSince();
 
-            const phaseNames = ['Recognition', 'Planning', 'Action', 'Healing', 'Independence', 'Flourishing'];
-            document.getElementById('currentPhase').textContent = phaseNames[progressData.currentPhase - 1];
+            const phaseNames = PHASE_NAMES;
+            document.getElementById('currentPhase').textContent = progressData.currentPhase ? phaseNames[progressData.currentPhase - 1] : 'Choose your phase';
 
             const completed = progressData.completedMilestones.length;
-            document.getElementById('milestonesCompleted').textContent = `${completed}/24`;
+            document.getElementById('milestonesCompleted').textContent = `${completed}/${milestones.length}`;
 
             document.getElementById('journalCount').textContent = progressData.journalEntries.length;
 
             // Update overall progress
-            const progressPercent = Math.round((completed / 24) * 100);
+            const progressPercent = Math.round((completed / milestones.length) * 100);
             const progressFill = document.getElementById('overallProgress');
             progressFill.style.width = progressPercent + '%';
             progressFill.textContent = progressPercent + '%';
 
             // Update phases
-            for (let i = 1; i <= 6; i++) {
+            for (let i = 1; i <= 8; i++) {
                 const phaseEl = document.getElementById(`phase${i}`);
                 phaseEl.classList.remove('active', 'completed');
 
                 if (i === progressData.currentPhase) {
                     phaseEl.classList.add('active');
-                } else if (i < progressData.currentPhase) {
+                } else if (progressData.currentPhase && i < progressData.currentPhase) {
                     phaseEl.classList.add('completed');
                 }
             }
@@ -711,8 +743,11 @@
             // Update journal entries
             renderJournalEntries();
 
-            // Update chart
-            updateChart();
+            // Legacy phase notice
+            renderLegacyNotice();
+
+            // Check-ins
+            renderCheckins();
         }
 
         // Render milestones
@@ -751,6 +786,7 @@
         // Select phase
         function selectPhase(phase) {
             progressData.currentPhase = phase;
+            progressData.phaseSet = 8;
             saveProgress();
         }
 
@@ -803,62 +839,76 @@
             });
         }
 
-        // Chart setup
-        let healingChart;
+        const PHASE_NAMES = ['Limit', 'Identify', 'Build', 'Establish', 'Recover', 'Advance', 'Transform', 'Evolve'];
+        const LEGACY_PHASE_NAMES = ['Recognition', 'Planning', 'Action', 'Healing', 'Independence', 'Flourishing'];
 
-        function updateChart() {
-            const ctx = document.getElementById('healingChart').getContext('2d');
-
-            if (healingChart) {
-                healingChart.destroy();
+        function renderLegacyNotice() {
+            const box = document.getElementById('legacyPhaseNotice');
+            if (progressData.legacyPhase === null || progressData.legacyPhase === undefined || progressData.currentPhase) {
+                box.style.display = 'none';
+                return;
             }
+            box.style.display = '';
+            document.getElementById('legacyPhaseText').textContent =
+                'Your milestones, journal entries, and dates are all kept. Your saved stage was "' + LEGACY_PHASE_NAMES[progressData.legacyPhase - 1] +
+                '" in the earlier 6-phase list. LIBERATE now has 8 phases (Limit to Evolve), so please tap your current phase above.';
+        }
 
-            healingChart = new Chart(ctx, {
-                type: 'radar',
-                data: {
-                    labels: ['Emotional Wellbeing', 'Financial Security', 'Social Support', 'Physical Health'],
-                    datasets: [{
-                        label: 'Healing Progress',
-                        data: [
-                            progressData.healingMetrics.emotional,
-                            progressData.healingMetrics.financial,
-                            progressData.healingMetrics.social,
-                            progressData.healingMetrics.physical
-                        ],
-                        backgroundColor: 'rgba(164, 90, 82, 0.2)',
-                        borderColor: '#a45a52',
-                        borderWidth: 3,
-                        pointBackgroundColor: '#5b4b8a',
-                        pointBorderColor: '#fff',
-                        pointHoverBackgroundColor: '#fff',
-                        pointHoverBorderColor: '#5b4b8a'
-                    }]
-                },
-                options: {
-                    scales: {
-                        r: {
-                            beginAtZero: true,
-                            max: 100,
-                            ticks: { stepSize: 20, backdropColor: 'transparent' },
-                            grid: { color: 'rgba(101, 113, 129, 0.24)' },
-                            angleLines: { color: 'rgba(101, 113, 129, 0.24)' },
-                            pointLabels: { color: getComputedStyle(document.documentElement).getPropertyValue('--text-secondary').trim() || '#3f4e5f', font: { size: 12, weight: '600' } }
-                        }
-                    },
-                    plugins: {
-                        legend: {
-                            display: false
-                        }
-                    }
-                }
+        const CHECKIN_QUESTIONS = [
+            { id: 'safe', text: 'Do you feel safe right now?' },
+            { id: 'boundaries', text: 'Are you keeping the boundaries you set?' },
+            { id: 'support', text: 'Did you reach out to someone supportive?' },
+            { id: 'selfcare', text: 'Did you take care of yourself this week?' }
+        ];
+
+        function escHtml(t) {
+            const d = document.createElement('div');
+            d.textContent = t;
+            return d.innerHTML;
+        }
+
+        function renderCheckins() {
+            const form = document.getElementById('checkinForm');
+            if (!form.dataset.built) {
+                form.innerHTML = CHECKIN_QUESTIONS.map(q =>
+                    '<div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;">' +
+                    '<span>' + q.text + '</span><span>' +
+                    '<label style="margin-right:10px;"><input type="radio" name="checkin_' + q.id + '" value="yes"> Yes</label>' +
+                    '<label><input type="radio" name="checkin_' + q.id + '" value="no"> No</label>' +
+                    '</span></div>').join('');
+                form.dataset.built = '1';
+            }
+            const hist = document.getElementById('checkinHistory');
+            if (!progressData.checkins.length) {
+                hist.innerHTML = '<p style="color: var(--text-secondary);">No check-ins yet.</p>';
+                return;
+            }
+            hist.innerHTML = progressData.checkins.slice(0, 10).map(c => {
+                const d = new Date(c.date);
+                const when = Number.isNaN(d.getTime()) ? 'Date unavailable' : d.toLocaleDateString();
+                const parts = CHECKIN_QUESTIONS.map(q => q.text + ' ' + (c.answers[q.id] === 'yes' ? 'Yes' : c.answers[q.id] === 'no' ? 'No' : 'Not answered'));
+                return '<div class="entry-card"><div class="entry-date">' + escHtml(when) + '</div><div class="entry-text">' + escHtml(parts.join(' · ')) + '</div></div>';
+            }).join('');
+        }
+
+        function saveCheckin() {
+            const answers = {};
+            let any = false;
+            CHECKIN_QUESTIONS.forEach(q => {
+                const el = document.querySelector('input[name="checkin_' + q.id + '"]:checked');
+                if (el) { answers[q.id] = el.value; any = true; }
             });
+            if (!any) { alert('Please answer at least one check-in question.'); return; }
+            progressData.checkins.unshift({ date: new Date().toISOString(), answers });
+            document.querySelectorAll('#checkinForm input[type=radio]').forEach(el => { el.checked = false; });
+            saveProgress();
         }
 
         // Export progress
         function exportProgress() {
             const date = new Date().toLocaleDateString();
             const completed = progressData.completedMilestones.length;
-            const phaseNames = ['Recognition', 'Planning', 'Action', 'Healing', 'Independence', 'Flourishing'];
+            const phaseNames = PHASE_NAMES;
 
             let completedActions = milestones
                 .filter(m => progressData.completedMilestones.includes(m.id))
@@ -886,22 +936,13 @@ JOURNEY OVERVIEW
 ==================================
 Start Date: ${new Date(progressData.startDate).toLocaleDateString()}
 Days of Freedom: ${calculateDaysSince()}
-Current Phase: ${phaseNames[progressData.currentPhase - 1]}
-Overall Progress: ${Math.round((completed / 24) * 100)}%
+Current Phase: ${progressData.currentPhase ? phaseNames[progressData.currentPhase - 1] : 'Not chosen yet'}
+Overall Progress: ${Math.round((completed / milestones.length) * 100)}%
 
 ==================================
-MILESTONES COMPLETED (${completed}/24)
+MILESTONES COMPLETED (${completed}/${milestones.length})
 ==================================
 ${completedActions}
-
-==================================
-HEALING METRICS
-==================================
-Emotional Wellbeing: ${progressData.healingMetrics.emotional}/100
-Financial Security: ${progressData.healingMetrics.financial}/100
-Social Support: ${progressData.healingMetrics.social}/100
-Physical Health: ${progressData.healingMetrics.physical}/100
-
 ==================================
 RECENT JOURNAL ENTRY
 ==================================
@@ -935,10 +976,6 @@ https://chatgpt.com/g/g-685f7ec1cae4819183b514fdeff27b43-discern-bot-relationshi
         document.addEventListener('DOMContentLoaded', () => {
             updateUI();
 
-            // Re-render chart when theme changes so label colors stay accurate
-            document.addEventListener('discern-theme-change', () => {
-                updateChart();
-            });
 
             // Chatbot welcome message
             setTimeout(() => {
@@ -968,7 +1005,7 @@ https://chatgpt.com/g/g-685f7ec1cae4819183b514fdeff27b43-discern-bot-relationshi
         hasMaximize:    false,
         placeholder:    'Ask about your progress, phases, or next steps...',
         welcomeMessage: 'Welcome to your LIBERATE Progress Tracker! I\'m here to support your journey toward freedom, healing, and flourishing. You can ask me about tracking milestones, understanding your progress, or how to navigate each phase of liberation.',
-        response:       'Thank you for reaching out! I can help you track your liberation progress, understand your healing metrics, and support your journey toward independence and flourishing.',
+        response:       'Thank you for reaching out! I can help you track your liberation progress, review your check-ins, and support your journey toward independence and flourishing.',
     });
     </script>
 </body>

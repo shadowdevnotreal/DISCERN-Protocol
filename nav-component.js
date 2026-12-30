@@ -214,6 +214,22 @@
             systemHeader.style.marginRight = 'calc(-1 * ' + bodyStyles.paddingRight + ')';
         }
 
+        // Shared crisis-resources footer on every page (local fix, Dec 30, 2026).
+        if (!document.getElementById('discern-crisis-footer')) {
+            var footer = document.createElement('footer');
+            footer.id = 'discern-crisis-footer';
+            footer.setAttribute('role', 'contentinfo');
+            footer.setAttribute('aria-label', 'Crisis and safety resources');
+            footer.style.cssText = 'margin:32px 16px 16px;padding:16px 20px;border:1px solid #d1d5db;border-left:4px solid #059669;border-radius:12px;font-size:0.95rem;line-height:1.7;text-align:left;';
+            footer.innerHTML =
+                '<strong>Need help now?</strong> If you are in immediate danger, call 911.<br>' +
+                'National Domestic Violence Hotline: 1-800-799-7233 (24/7), or text START to 88788, or chat at <a href="https://www.thehotline.org" target="_blank" rel="noopener">thehotline.org</a><br>' +
+                'Crisis Text Line: text HOME to 741741<br>' +
+                '988 Suicide &amp; Crisis Lifeline: call or text 988<br>' +
+                '<span style="opacity:0.85;">DISCERN is not a crisis service, therapy, or legal advice.</span>';
+            document.body.appendChild(footer);
+        }
+
         if (window.themeSystem && typeof window.themeSystem.initializeTheme === 'function') {
             window.themeSystem.initializeTheme();
         }
